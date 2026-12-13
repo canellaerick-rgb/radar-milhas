@@ -1,8 +1,21 @@
 {
-  "generated_at": "2026-12-13T16:56:40.543613+00:00",
+  "generated_at": "2026-12-13T17:27:51.072125+00:00",
   "status": "ok",
-  "feed_count": 0,
-  "items": [],
+  "feed_count": 5,
+  "items": [
+    {
+      "id": "1a434f3e3fc2dd45a8",
+      "title": "Cupons de desconto - Smiles",
+      "summary": "",
+      "link": "https://www.google.com/url?rct=j&sa=t&url=https://www.smiles.com.br/group/guest/minha-conta/cupons-de-desconto&ct=ga&cd=CAIyHDQ5YTlkMDU2Y2ZjMTE0YjA6Y29tOnB0OkJSOlI&usg=AOvVaw1yHpvsxcnTveJ_rzH79V56",
+      "published": "2026-12-13T12:54:32Z",
+      "found_at": "2026-12-13T17:27:50.763499+00:00",
+      "program": "Smiles",
+      "source_name": "Google Alerts — Smiles",
+      "verification_status": "discovery_only",
+      "verification_note": "Resultado de busca; não comprova campanha ativa. Conferir página e regulamento oficiais."
+    }
+  ],
   "errors": [],
   "method": "Google Alerts RSS keyword discovery; no offer is marked verified automatically."
 }
