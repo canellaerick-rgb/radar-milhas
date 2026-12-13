@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b32">
+  <meta name="description" content="Radar Inteligente de Milhas e Pontos: acompanhe promoções, compare custos e planeje resgates.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Radar de Milhas</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Radar de Milhas - início">
+    <span class="brand-mark">✈</span><span><b>RADAR</b><small>MILHAS & PONTOS</small></span>
+  </a>
+  <button id="installBtn" class="button button-ghost hidden">Instalar app</button>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">INTELIGÊNCIA DE OPORTUNIDADES</p>
+      <h1>Viaje melhor.<br><span>Pague menos.</span></h1>
+      <p class="hero-copy">Monitore campanhas, compare o custo por milheiro e encontre oportunidades com mais clareza.</p>
+      <div class="hero-meta"><span class="live-dot"></span> Painel pessoal • pronto para evoluir</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">✈<span>✦</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="Navegação principal">
+    <button class="tab active" data-tab="painel">Visão geral</button>
+    <button class="tab" data-tab="ofertas">Ofertas</button>
+    <button class="tab" data-tab="automatico">Radar automático</button>
+    <button class="tab" data-tab="calculadora">Calculadora</button>
+    <button class="tab" data-tab="sobre">Projeto</button>
+  </nav>
+
+  <section id="painel" class="page active">
+    <div class="section-heading"><div><p class="eyebrow">RESUMO</p><h2>Seu radar</h2></div><span id="today" class="muted"></span></div>
+    <div class="stats">
+      <article class="stat-card"><span class="stat-icon">◈</span><p>Ofertas cadastradas</p><strong id="statTotal">0</strong><small>no seu dispositivo</small></article>
+      <article class="stat-card"><span class="stat-icon amber">◷</span><p>Vencem em 48 horas</p><strong id="statSoon">0</strong><small>conforme as datas informadas</small></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><p>Programas cobertos</p><strong>5</strong><small>monitoramento planejado</small></article>
+    </div>
+    <div class="section-heading compact"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Programas monitorados</h2></div></div>
+    <div class="program-grid">
+      <div class="program"><b>Smiles</b><span>GOL</span></div><div class="program"><b>Livelo</b><span>Pontos</span></div>
+      <div class="program"><b>Azul</b><span>Fidelidade</span></div><div class="program"><b>Esfera</b><span>Santander</span></div>
+      <div class="program"><b>LATAM Pass</b><span>LATAM</span></div>
+    </div>
+    <article class="notice"><span class="notice-icon">ⓘ</span><div><b>Transparência em primeiro lugar</b><p>Este aplicativo não inventa promoções nem consulta campanhas automaticamente nesta versão. Cadastre ofertas verificadas e inclua o link da fonte oficial. A integração com fontes e alertas será uma próxima etapa.</p></div></article>
+    <div class="section-heading compact"><div><p class="eyebrow">RECENTES</p><h2>Últimas ofertas</h2></div><button class="text-button" data-goto="ofertas">Ver todas →</button></div>
+    <div id="recentOffers" class="offer-list empty-state">Nenhuma oferta cadastrada ainda. Adicione uma oferta verificada na aba Ofertas.</div>
+  </section>
+
+  <section id="ofertas" class="page">
+    <div class="section-heading"><div><p class="eyebrow">CENTRAL DE CAMPANHAS</p><h2>Ofertas</h2></div><button id="addOfferBtn" class="button button-primary">＋ Nova oferta</button></div>
+    <div class="filters">
+      <input id="searchOffers" type="search" placeholder="Buscar programa, campanha..." aria-label="Buscar ofertas">
+      <select id="filterProgram" aria-label="Filtrar por programa"><option value="">Todos os programas</option><option>Smiles</option><option>Livelo</option><option>Azul</option><option>Esfera</option><option>LATAM Pass</option><option>Outro</option></select>
+      <select id="filterStatus" aria-label="Filtrar por status"><option value="">Todos os status</option><option value="ativa">Ativas</option><option value="futura">Futuras</option><option value="expirada">Expiradas</option></select>
+    </div>
+    <div id="offerList" class="offer-list empty-state">Nenhuma oferta cadastrada. Use “Nova oferta” para registrar uma campanha confirmada.</div>
+    <p class="fine-print">Confirme sempre elegibilidade, limite, horário, regulamento e disponibilidade no site oficial antes de comprar ou transferir pontos.</p>
+  </section>
+
+
+  <section id="automatico" class="page">
+    <div class="section-heading"><div><p class="eyebrow">COLETA PROGRAMADA</p><h2>Radar automático</h2></div><button id="refreshRadar" class="button button-primary">↻ Atualizar</button></div>
+    <article class="notice"><span class="notice-icon">ⓘ</span><div><b>Descoberta não é confirmação</b><p>Os resultados abaixo vêm de feeds de pesquisa configurados no Google Alerts. São pistas para investigação, não ofertas confirmadas. Abra a fonte oficial e confira regulamento, elegibilidade, datas e disponibilidade antes de agir.</p></div></article>
+    <div class="stats">
+      <article class="stat-card"><span class="stat-icon">⌕</span><p>Resultados encontrados</p><strong id="discoveryCount">—</strong><small>na última coleta</small></article>
+      <article class="stat-card"><span class="stat-icon amber">◷</span><p>Última coleta</p><strong id="scanDate" style="font-size:17px">—</strong><small id="scanState">Aguardando configuração</small></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><p>Fontes configuradas</p><strong id="feedCount">0</strong><small>feeds Google Alerts</small></article>
+    </div>
+    <div class="notify-panel">
+      <div><b>Notificações neste aparelho</b><p>Autorize notificações para receber um aviso quando o app estiver aberto e detectar novos resultados.</p></div>
+      <button id="enableNotifications" class="button button-primary">Ativar notificações</button>
+    </div>
+    <div class="section-heading compact"><div><p class="eyebrow">ITENS PARA CONFERIR</p><h2>Descobertas recentes</h2></div></div>
+    <div id="discoveries" class="offer-list empty-state">Nenhuma coleta disponível. Configure os feeds no arquivo feeds.json e publique a nova versão.</div>
+    <p class="fine-print">A coleta agendada do GitHub pode atrasar e depende de feeds válidos. O aplicativo atualiza quando está aberto. Push em segundo plano para todos os usuários exige configuração adicional de servidor e Firebase Cloud Messaging.</p>
+  </section>
+
+  <section id="calculadora" class="page">
+    <div class="section-heading"><div><p class="eyebrow">DECISÃO COM NÚMEROS</p><h2>Calculadora de milheiro</h2></div></div>
+    <div class="calculator-card">
+      <p class="muted">Descubra quanto você está pagando a cada 1.000 milhas ou pontos.</p>
+      <label>Valor total pago (R$)<input id="cost" type="number" min="0" step="0.01" placeholder="Ex.: 1062,08"></label>
+      <label>Quantidade de pontos/milhas recebidos<input id="quantity" type="number" min="0" step="1" placeholder="Ex.: 63000"></label>
+      <label>Custos adicionais (R$)<input id="extraCost" type="number" min="0" step="0.01" value="0"></label>
+      <div class="calc-result"><span>Custo efetivo por 1.000</span><strong id="costPerThousand">—</strong><small id="calcExplanation">Preencha os campos para calcular.</small></div>
+      <button id="clearCalc" class="button button-ghost">Limpar cálculo</button>
+    </div>
+    <div class="tip-card"><b>Regra de ouro</b><p>Milheiro barato não significa bom negócio automaticamente. Compare com o custo de comprar a passagem em dinheiro, as taxas do resgate, a validade dos pontos e a chance real de usar o saldo.</p></div>
+  </section>
+
+  <section id="sobre" class="page">
+    <div class="section-heading"><div><p class="eyebrow">SOBRE O PRODUTO</p><h2>Um radar feito para crescer</h2></div></div>
+    <div class="feature-list">
+      <article><span>01</span><div><b>Versão inicial gratuita</b><p>Aplicativo instalável (PWA), calculadora e cadastro local de campanhas.</p></div></article>
+      <article><span>02</span><div><b>Preparado para compartilhar</b><p>Interface responsiva e estrutura organizada para futura conta de usuário, banco de dados compartilhado e painel administrativo.</p></div></article>
+      <article><span>03</span><div><b>Próxima evolução</b><p>Backend multiusuário, coleta programada de fontes oficiais, trilha de auditoria e notificações push. Isso exige configurar serviços externos e respeitar limites e termos de cada fonte.</p></div></article>
+    </div>
+    <div class="notice"><span class="notice-icon">⚠</span><div><b>Limitação importante desta edição</b><p>Os dados ficam salvos apenas no navegador/dispositivo atual. Ainda não existe sincronização entre pessoas ou celulares. O aplicativo também não faz scraping nem garante alertas em segundo plano.</p></div></div>
+    <button id="exportBtn" class="button button-primary full">Exportar ofertas (JSON)</button>
+    <label class="import-label">Importar backup JSON<input id="importFile" type="file" accept="application/json"></label>
+    <button id="resetBtn" class="button button-danger full">Apagar dados deste dispositivo</button>
+    <p class="version">RADAR DE MILHAS • VERSÃO 1.0.0</p>
+  </section>
+</main>
+
+<dialog id="offerDialog">
+  <form id="offerForm" method="dialog" class="dialog-form">
+    <div class="dialog-head"><div><p class="eyebrow">NOVA CAMPANHA</p><h2>Cadastrar oferta</h2></div><button type="button" id="closeDialog" class="close-btn" aria-label="Fechar">×</button></div>
+    <label>Nome da campanha<input name="name" required maxlength="90" placeholder="Ex.: Bônus de transferência"></label>
+    <label>Programa<select name="program" required><option value="">Selecione</option><option>Smiles</option><option>Livelo</option><option>Azul</option><option>Esfera</option><option>LATAM Pass</option><option>Outro</option></select></label>
+    <label>Tipo<select name="type"><option>Transferência bonificada</option><option>Compra de pontos/milhas</option><option>Desconto</option><option>Parceiro / acúmulo</option><option>Clube</option><option>Outro</option></select></label>
+    <label>Benefício / condições<textarea name="benefit" rows="3" placeholder="Informe bônus, público elegível, limites e condições."></textarea></label>
+    <div class="two-col"><label>Início<input name="start" type="datetime-local"></label><label>Fim<input name="end" type="datetime-local"></label></div>
+    <label>Custo por milheiro (R$), se conhecido<input name="cost" type="number" min="0" step="0.01" placeholder="Deixe em branco se não calculado"></label>
+    <label>Link da fonte oficial<input name="url" type="url" placeholder="https://..."></label>
+    <label>Verificado em<input name="verified" type="date"></label>
+    <p class="form-hint">Registre somente dados que você verificou. O app calcula o status pelas datas preenchidas.</p>
+    <button class="button button-primary full" type="submit">Salvar oferta</button>
+  </form>
+</dialog>
+<footer><span>✈ RADAR DE MILHAS</span><small>Compare. Verifique. Decida.</small></footer>
+<script src="app.js"></script>
+</body>
+</html>

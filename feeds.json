@@ -1,0 +1,30 @@
+{
+  "instructions": "Cole aqui os RSS URLs gerados no Google Alerts. Não inclua credenciais privadas. Cada feed deve ter source_name e url.",
+  "feeds": [
+    {
+      "program": "Smiles",
+      "source_name": "Google Alerts — Smiles",
+      "url": ""
+    },
+    {
+      "program": "Livelo",
+      "source_name": "Google Alerts — Livelo",
+      "url": ""
+    },
+    {
+      "program": "Azul",
+      "source_name": "Google Alerts — Azul Fidelidade",
+      "url": ""
+    },
+    {
+      "program": "Esfera",
+      "source_name": "Google Alerts — Esfera",
+      "url": ""
+    },
+    {
+      "program": "LATAM Pass",
+      "source_name": "Google Alerts — LATAM Pass",
+      "url": ""
+    }
+  ]
+}
